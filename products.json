@@ -1,0 +1,56 @@
+[
+  {
+    "id": "1",
+    "name": "Ali",
+    "quantity": 5,
+    "price": 10,
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",
+    "createdAt": "2024-01-15T10:30:00.000Z",
+    "updatedAt": "2025-09-18T07:17:21.983Z"
+  },
+  {
+    "id": "2",
+    "name": "Agha",
+    "quantity": 5,
+    "price": 3,
+    "image": "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=500",
+    "createdAt": "2024-01-16T14:20:00.000Z",
+    "updatedAt": "2025-09-18T07:19:53.581Z"
+  },
+  {
+    "id": "3",
+    "name": "Mechanical Gaming Keyboard",
+    "quantity": 15,
+    "price": 149.99,
+    "image": "https://images.unsplash.com/photo-1541140532154-b024d705b90a?w=500",
+    "createdAt": "2024-01-17T09:15:00.000Z",
+    "updatedAt": "2024-01-17T09:15:00.000Z"
+  },
+  {
+    "id": "4",
+    "name": "USB-C Charging Cable",
+    "quantity": 100,
+    "price": 12.99,
+    "image": "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500",
+    "createdAt": "2024-01-18T11:45:00.000Z",
+    "updatedAt": "2024-01-18T11:45:00.000Z"
+  },
+  {
+    "id": "5",
+    "name": "Wireless Mouse - Ergonomic",
+    "quantity": 30,
+    "price": 45.99,
+    "image": "https://images.unsplash.com/photo-1527864550417-7f91c4da76f3?w=500",
+    "createdAt": "2024-01-19T16:30:00.000Z",
+    "updatedAt": "2024-01-19T16:30:00.000Z"
+  },
+  {
+    "id": "6",
+    "name": "Portable Power Bank 10000mAh",
+    "quantity": 20,
+    "price": 29.99,
+    "image": "https://images.unsplash.com/photo-1609592807909-3c0a58b3e7aa?w=500",
+    "createdAt": "2024-01-20T13:10:00.000Z",
+    "updatedAt": "2024-01-20T13:10:00.000Z"
+  }
+]
