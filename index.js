@@ -1,125 +1,40 @@
 const express = require("express");
-// To connect to a database
 const mongoose = require("mongoose");
-// end
-const fs = require("fs");
-const path = require("path");
 const app = express();
-const Product = require("./models/product.model");
 const port = 3000;
+
+// Import routes
+const productRoutes = require("./routes/products.route");
 
 // Middlewares
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-// routes
-// app.use("/api/products", productRoutes);
+// CORS middleware to allow frontend to communicate with backend
+app.use((req, res, next) => {
+  res.header('Access-Control-Allow-Origin', 'http://localhost:3001');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
+  
+  if (req.method === 'OPTIONS') {
+    res.sendStatus(200);
+  } else {
+    next();
+  }
+});
+
+// Routes
+app.use("/api/products", productRoutes);
 
 
+// Home/Default API
+app.get("/", (req, res) => {
+  res.send("Hello there! Product CRUD API is running.");
+});
+
+// Start server
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
-});
-
-// GET - Home/Default API
-app.get("/", (req, res) => {
-  res.send("Hello there!");
-});
-
-// GET - Get All Products API
-app.get("/api/products", (req, res) => {
-  try {
-    // Read data from products.json file
-    const productsPath = path.join(__dirname, "products.json");
-    const productsData = fs.readFileSync(productsPath, "utf8");
-    const products = JSON.parse(productsData);
-    res.status(200).json(products);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
-
-// PUT - Update Product API
-app.put("/api/products/:id", (req, res) => {
-  try {
-    const { id } = req.params;
-    console.log("Updating product with ID:", id);
-    console.log("Update data:", req.body);
-
-    // Read data from products.json file
-    const productsPath = path.join(__dirname, "products.json");
-    const productsData = fs.readFileSync(productsPath, "utf8");
-    const products = JSON.parse(productsData);
-
-    // Find the product index
-    const productIndex = products.findIndex((p) => p.id === id);
-
-    if (productIndex === -1) {
-      return res.status(404).json({ message: "Product not found" });
-    }
-
-    // Update the product
-    const updatedProduct = {
-      ...products[productIndex],
-      ...req.body,
-      id: id, // Keep the original ID
-      updatedAt: new Date().toISOString(),
-    };
-
-    products[productIndex] = updatedProduct;
-
-    // Write back to file
-    fs.writeFileSync(productsPath, JSON.stringify(products, null, 2));
-
-    res.status(200).json(updatedProduct);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
-
-// Delete API
-
-app.delete("/api/products/:id", async (req, res) => {
-  try {
-    const { id } = req.params;
-    const product = await Product.findByIdAndDelete(id);
-    if (!product) {
-      return res.status(404).json({ message: "Product not found" });
-    }
-    res.status(200).json({ message: "Product deleted successfully" });
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
-
-// GET - Get Single Product by ID API
-app.get("/api/products/:id", (req, res) => {
-  try {
-    // Read data from products.json file
-    const productsPath = path.join(__dirname, "products.json");
-    const productsData = fs.readFileSync(productsPath, "utf8");
-    const products = JSON.parse(productsData);
-
-    // Find product by id
-    const product = products.find((p) => p.id === req.params.id);
-
-    if (!product) {
-      return res.status(404).json({ message: "Product not found" });
-    }
-
-    res.status(200).json(product);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
-
-// POST - Create New Product API
-app.post("/api/products", async (req, res) => {
-  try {
-    const product = await Product.create(req.body);
-    res.status(201).json(product);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
 });
 
 mongoose

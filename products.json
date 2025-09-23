@@ -1,18 +1,18 @@
 [
   {
     "id": "1",
-    "name": "Ali",
+    "name": "Wireless Bluetooth Headphones",
     "quantity": 5,
-    "price": 10,
+    "price": 79.99,
     "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",
     "createdAt": "2024-01-15T10:30:00.000Z",
     "updatedAt": "2025-09-18T07:17:21.983Z"
   },
   {
     "id": "2",
-    "name": "Agha",
+    "name": "Smart Fitness Watch",
     "quantity": 5,
-    "price": 3,
+    "price": 199.99,
     "image": "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=500",
     "createdAt": "2024-01-16T14:20:00.000Z",
     "updatedAt": "2025-09-18T07:19:53.581Z"
@@ -20,11 +20,11 @@
   {
     "id": "3",
     "name": "Mechanical Gaming Keyboard",
-    "quantity": 15,
+    "quantity": 10,
     "price": 149.99,
     "image": "https://images.unsplash.com/photo-1541140532154-b024d705b90a?w=500",
     "createdAt": "2024-01-17T09:15:00.000Z",
-    "updatedAt": "2024-01-17T09:15:00.000Z"
+    "updatedAt": "2025-09-23T11:45:57.062Z"
   },
   {
     "id": "4",
@@ -52,5 +52,32 @@
     "image": "https://images.unsplash.com/photo-1609592807909-3c0a58b3e7aa?w=500",
     "createdAt": "2024-01-20T13:10:00.000Z",
     "updatedAt": "2024-01-20T13:10:00.000Z"
+  },
+  {
+    "id": "7",
+    "name": "Wireless Charging Pad",
+    "price": 29.99,
+    "quantity": 10,
+    "image": "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500",
+    "createdAt": "2025-09-23T11:07:34.163Z",
+    "updatedAt": "2025-09-23T11:07:34.165Z"
+  },
+  {
+    "id": "8",
+    "name": "Bluetooth Speaker",
+    "price": 49.99,
+    "quantity": 5,
+    "image": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500",
+    "createdAt": "2025-09-23T11:08:35.164Z",
+    "updatedAt": "2025-09-23T11:08:35.164Z"
+  },
+  {
+    "id": "9",
+    "name": "Gaming Mouse Pad",
+    "price": 24.99,
+    "quantity": 25,
+    "image": "https://images.unsplash.com/photo-1527864550417-7f91c4da76f3?w=500",
+    "createdAt": "2025-09-23T11:09:43.927Z",
+    "updatedAt": "2025-09-23T11:09:43.928Z"
   }
 ]
